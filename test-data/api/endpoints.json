@@ -1,0 +1,28 @@
+{
+  "users": {
+    "base": "/api/users",
+    "byId": "/api/users/{id}",
+    "admin": "/api/users/admin",
+    "guest": "/api/users/guest",
+    "search": "/api/users/search",
+    "bulk": "/api/users/bulk"
+  },
+  "products": {
+    "base": "/api/products",
+    "byId": "/api/products/{id}",
+    "categories": "/api/products/categories",
+    "search": "/api/products/search"
+  },
+  "orders": {
+    "base": "/api/orders",
+    "byId": "/api/orders/{id}",
+    "byUser": "/api/orders/user/{userId}",
+    "status": "/api/orders/status/{status}"
+  },
+  "auth": {
+    "login": "/api/auth/login",
+    "logout": "/api/auth/logout",
+    "refresh": "/api/auth/refresh",
+    "register": "/api/auth/register"
+  }
+}

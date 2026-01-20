@@ -1,0 +1,118 @@
+version: '3.8'
+
+services:
+  # Main test execution service
+  playwright-tests:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: playwright-framework
+    environment:
+      - ENV=${ENV:-dev}
+      - BROWSER=${BROWSER:-chromium}
+      - CI=true
+      - WORKERS=${WORKERS:-4}
+      - THE_INTERNET_USERNAME=${THE_INTERNET_USERNAME}
+      - THE_INTERNET_PASSWORD=${THE_INTERNET_PASSWORD}
+      - API_USERNAME=${API_USERNAME}
+      - API_PASSWORD=${API_PASSWORD}
+      - SLACK_WEBHOOK=${SLACK_WEBHOOK}
+      # Shard configuration for distributed testing
+      - SHARD=${SHARD}
+      - TOTAL_SHARDS=${TOTAL_SHARDS}
+    volumes:
+      # Mount artifacts directory to persist test results
+      - ./artifacts:/app/artifacts
+      - ./allure-results:/app/allure-results
+      # Mount config directory for environment-specific configurations
+      - ./config:/app/config:ro
+      # Mount test data
+      - ./test-data:/app/test-data:ro
+    working_dir: /app
+    command: npm test
+    networks:
+      - playwright-network
+    # Resource limits to prevent container from consuming too much memory
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+          cpus: '2.0'
+        reservations:
+          memory: 2G
+          cpus: '1.0'
+
+  # Service for running smoke tests
+  playwright-smoke:
+    extends: playwright-tests
+    container_name: playwright-smoke
+    command: npm run smoke-test
+    
+  # Service for running regression tests
+  playwright-regression:
+    extends: playwright-tests
+    container_name: playwright-regression
+    command: npm run regression-test
+
+  # Service for running API tests
+  playwright-api:
+    extends: playwright-tests
+    container_name: playwright-api
+    command: npm run api-test
+
+  # Service for running visual tests
+  playwright-visual:
+    extends: playwright-tests
+    container_name: playwright-visual
+    command: npm run visual-test
+
+  # Service for running accessibility tests
+  playwright-a11y:
+    extends: playwright-tests
+    container_name: playwright-a11y
+    command: npm run a11y-test
+
+  # Allure report server
+  allure-server:
+    image: frankescobar/allure-docker-service:2.27.0
+    container_name: allure-reports
+    environment:
+      CHECK_RESULTS_EVERY_SECONDS: 1
+      KEEP_HISTORY: 1
+      KEEP_HISTORY_LATEST: 25
+    ports:
+      - "5050:5050"
+    volumes:
+      - ./allure-results:/app/allure-results
+      - ./artifacts/allure:/app/default-results
+    networks:
+      - playwright-network
+    profiles:
+      - reports
+
+  # Nginx for serving static reports
+  nginx-reports:
+    image: nginx:alpine
+    container_name: test-reports-server
+    ports:
+      - "8080:80"
+    volumes:
+      - ./artifacts:/usr/share/nginx/html/artifacts:ro
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    networks:
+      - playwright-network
+    profiles:
+      - reports
+    depends_on:
+      - playwright-tests
+
+networks:
+  playwright-network:
+    driver: bridge
+
+# Named volumes for persistence
+volumes:
+  test-artifacts:
+    driver: local
+  allure-data:
+    driver: local

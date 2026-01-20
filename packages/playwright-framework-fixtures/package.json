@@ -1,0 +1,28 @@
+{
+  "name": "@adp-marketplace/playwright-framework-fixtures",
+  "version": "1.0.0",
+  "description": "Reusable Playwright fixtures for the ADP Marketplace testing framework",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"No tests defined for fixtures package\"",
+    "lint": "eslint ."
+  },
+  "keywords": [
+    "playwright",
+    "testing",
+    "fixtures",
+    "framework",
+    "automation"
+  ],
+  "author": "ADP Marketplace Team",
+  "license": "ISC",
+  "peerDependencies": {
+    "@playwright/test": "^1.40.0"
+  },
+  "dependencies": {
+    "@adp-marketplace/playwright-framework": "file:../playwright-framework"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "searchTerms": {
+    "common": [
+      "top",
+      "dress", 
+      "jeans",
+      "tshirt",
+      "shirt",
+      "pants"
+    ],
+    "specific": [
+      "Blue Top",
+      "Men Tshirt",
+      "Dress",
+      "Tops",
+      "Jeans"
+    ]
+  },
+  "expectedResults": {
+    "top": {
+      "minResults": 1,
+      "description": "Should find tops, t-shirts, or other top garments"
+    },
+    "dress": {
+      "minResults": 1, 
+      "description": "Should find dress items"
+    },
+    "jeans": {
+      "minResults": 1,
+      "description": "Should find jeans or denim products"
+    }
+  },
+  "testScenarios": [
+    {
+      "name": "Search for popular item",
+      "searchTerm": "top",
+      "expectedMinResults": 1,
+      "description": "Search for a common clothing item that should return multiple results"
+    },
+    {
+      "name": "Search for specific item",
+      "searchTerm": "Blue Top", 
+      "expectedMinResults": 1,
+      "description": "Search for a specific product name"
+    },
+    {
+      "name": "Case insensitive search",
+      "searchTerm": "DRESS",
+      "expectedMinResults": 1,
+      "description": "Verify search works with different cases"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "timeouts": {
+    "short": 5000,
+    "medium": 10000,
+    "long": 30000,
+    "extraLong": 60000
+  },
+  "pagination": {
+    "defaultPageSize": 20,
+    "maxPageSize": 100,
+    "defaultPage": 1
+  },
+  "validation": {
+    "minPasswordLength": 8,
+    "maxPasswordLength": 128,
+    "minUsernameLength": 3,
+    "maxUsernameLength": 50,
+    "emailRegex": "^[\\w-\\.]+@([\\w-]+\\.)+[\\w-]{2,4}$"
+  },
+  "errorCodes": {
+    "unauthorized": 401,
+    "forbidden": 403,
+    "notFound": 404,
+    "serverError": 500,
+    "badRequest": 400
+  },
+  "statusMessages": {
+    "success": "Operation completed successfully",
+    "pending": "Operation in progress",
+    "failed": "Operation failed",
+    "cancelled": "Operation cancelled"
+  }
+}

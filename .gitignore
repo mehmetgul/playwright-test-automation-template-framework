@@ -1,0 +1,18 @@
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/allure-results/
+/artifacts/
+/.idea/
+/.DS_Store
+
+# Environment files (contain credentials)
+.env
+.env.local
+.env.dev
+.env.staging  
+.env.prod
+.env.dit
+.env.*

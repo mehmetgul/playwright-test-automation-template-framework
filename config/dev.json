@@ -1,0 +1,7 @@
+{
+  "baseURL": "https://the-internet.herokuapp.com",
+  "defaultTimeout": 5000,
+  "featureToggle": {
+    "enableFeatureX": true
+  }
+}

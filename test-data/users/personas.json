@@ -1,0 +1,26 @@
+{
+  "admin": {
+    "role": "admin",
+    "permissions": ["read", "write", "delete", "manage_users"],
+    "defaultDashboard": "/admin/dashboard",
+    "menuItems": ["Dashboard", "Users", "Settings", "Reports", "Audit Logs"]
+  },
+  "user": {
+    "role": "user",
+    "permissions": ["read", "write"],
+    "defaultDashboard": "/user/dashboard",
+    "menuItems": ["Dashboard", "Profile", "Orders", "Support"]
+  },
+  "guest": {
+    "role": "guest",
+    "permissions": ["read"],
+    "defaultDashboard": "/",
+    "menuItems": ["Home", "Products", "About", "Contact"]
+  },
+  "manager": {
+    "role": "manager",
+    "permissions": ["read", "write", "approve"],
+    "defaultDashboard": "/manager/dashboard",
+    "menuItems": ["Dashboard", "Team", "Reports", "Approvals"]
+  }
+}

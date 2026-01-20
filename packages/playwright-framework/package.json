@@ -1,0 +1,21 @@
+{
+  "name": "@adp-marketplace/playwright-framework",
+  "version": "1.0.0",
+  "description": "A reusable Playwright framework for E2E and API testing.",
+  "main": "index.js",
+  "keywords": [
+    "playwright",
+    "test-automation",
+    "framework"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "mustache": "^4.2.0",
+    "winston": "^3.17.0"
+  },
+  "peerDependencies": {
+    "@adp-marketplace/playwright-framework-fixtures": "^1.0.0"
+  }
+}
